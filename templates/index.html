@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet" type="text/css"/>
+
+    <style>
+
+
+        /* IMAGE STYLE */
+        img {
+            border-radius: 50px;
+            background-color: black;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <ul>
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('projects') }}">Projects</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+    </ul>
+
+    <h1>My Website</h1>
+
+    <p>Hello! My name is Ben. I am learning web development and programming.</p>
+
+    <img src="{{ url_for('static', filename='cat.jpg') }}" alt="My Image">
+</body>
+</html>

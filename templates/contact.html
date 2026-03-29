@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact</title>
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet" type="text/css"/>
+
+    <style>
+
+
+        /* FORM STYLE */
+        #contactForm {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+    </style>
+
+    <!-- EmailJS -->
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+
+    <script>
+        (function(){
+            emailjs.init("OIOX6GNTOJ7FiHeWN"); // REPLACE THIS
+        })();
+
+        function sendEmail(event) {
+            event.preventDefault();
+
+            emailjs.sendForm("service_w1eelyk", "template_qtcdjft", document.getElementById("contactForm"))
+                .then(function() {
+                    alert("Message sent!");
+                }, function(error) {
+                    alert("Failed to send message.");
+                });
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <ul>
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('projects') }}">Projects</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+    </ul>
+
+    <h1>Contact Me</h1>
+
+    <form id="contactForm" onsubmit="sendEmail(event)">
+        <input type="text" name="name" placeholder="Your Name"><br><br>
+        <input type="email" name="email" placeholder="Your Email"><br><br>
+        <textarea name="message" placeholder="Your Message"></textarea><br><br>
+        <button type="submit">Send</button>
+    </form>
+
+</body>
+</html>
