@@ -46,12 +46,13 @@
 
     <h1>Contact Me</h1>
 
-    <form id="contactForm" onsubmit="sendEmail(event)">
+    <!-- Can add some more input fields adn get the data from them -->
+    <form method="POST" id="contactForm">
         <input type="text" name="name" placeholder="Your Name"><br><br>
         <input type="email" name="email" placeholder="Your Email"><br><br>
         <textarea name="message" placeholder="Your Message"></textarea><br><br>
         <button type="submit">Send</button>
     </form>
-
+    {{message}}
 </body>
 </html>
